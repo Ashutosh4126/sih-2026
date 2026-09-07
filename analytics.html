@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Priority Engine — RailRakshak</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker__track">
+    <span>AI PRIORITY ENGINE · CRITICALITY × URGENCY × IMPACT</span>
+    <span>26 JOBS IN QUEUE ACROSS 3 DEPARTMENTS</span>
+    <span>AI PRIORITY ENGINE · CRITICALITY × URGENCY × IMPACT</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <svg class="brand__mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="8" fill="#C1560B"/>
+        <path d="M8 27L18 13L24 21L32 11" stroke="#EAF1F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="11" r="3" fill="#2E8B57"/>
+      </svg>
+      <span class="brand__text"><b>RailRakshak</b><small>UNIFIED BLOCK PLANNING</small></span>
+    </a>
+    <button class="navtoggle" aria-label="menu">☰</button>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Control Room</a></li>
+      <li><a href="schedule.html">Block Planner</a></li>
+      <li><a href="integration.html">Data Sources</a></li>
+      <li><a href="analytics.html" class="active">AI Priority Engine</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap section" style="padding-top:40px">
+  <div class="section-head">
+    <div>
+      <h2>AI priority engine</h2>
+      <p>Every job scored out of 100. Drag the weights below — the queue reorders live.</p>
+    </div>
+  </div>
+
+  <div class="stats" style="margin-bottom:28px">
+    <div class="stat"><b data-count="26" id="stat-queue">0</b><span>Jobs currently in queue</span></div>
+    <div class="stat"><b data-count="6" id="stat-critical">0</b><span>Flagged high-criticality</span></div>
+    <div class="stat"><b data-count="9">0</b><span>Days, oldest overdue job</span></div>
+    <div class="stat"><b data-count="94" id="stat-top">0</b><span>Top priority score</span></div>
+  </div>
+
+  <div style="margin-bottom:28px">
+    <button class="btn btn-primary" id="inject-defect-btn">⚡ Simulate new defect</button>
+  </div>
+
+  <div class="panel slider-panel" id="weight-sliders">
+    <p class="slider-panel__title">Scoring weights — drag to re-rank the queue</p>
+    <div class="slider-block">
+      <div class="slider-head"><b>Criticality</b> — how severe the defect is<span class="slider-val" id="w-crit-val">50%</span></div>
+      <input type="range" id="w-crit" min="0" max="100" value="50" step="5">
+    </div>
+    <div class="slider-block">
+      <div class="slider-head"><b>Urgency</b> — days overdue<span class="slider-val" id="w-urg-val">30%</span></div>
+      <input type="range" id="w-urg" min="0" max="100" value="30" step="5">
+    </div>
+    <div class="slider-block">
+      <div class="slider-head"><b>Impact</b> — effect on asset availability<span class="slider-val" id="w-imp-val">20%</span></div>
+      <input type="range" id="w-imp" min="0" max="100" value="20" step="5">
+    </div>
+  </div>
+
+  <div class="panel" style="padding:8px 26px 6px; margin-bottom:56px;" id="priority-list">
+    <div class="priority-row" data-crit="96" data-urgency="94" data-impact="90">
+      <div class="label"><b>OHE insulator failure</b><span>TDMS · Madgaon Yard</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="94%" style="background:var(--signal-danger)"></div></div>
+      <div class="priority-score">94</div>
+    </div>
+    <div class="priority-row" data-crit="90" data-urgency="88" data-impact="88">
+      <div class="label"><b>Rail fracture, Km 412</b><span>TMS · Mumbai CST–Pune</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="89%" style="background:var(--signal-danger)"></div></div>
+      <div class="priority-score">89</div>
+    </div>
+    <div class="priority-row" data-crit="80" data-urgency="76" data-impact="72">
+      <div class="label"><b>Point machine overdue</b><span>SMMS · Vadodara–Surat</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="77%" style="background:var(--signal-caution)"></div></div>
+      <div class="priority-score">77</div>
+    </div>
+    <div class="priority-row" data-crit="74" data-urgency="70" data-impact="66">
+      <div class="label"><b>Ballast renewal, Km 780</b><span>TMS · Madgaon Yard</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="71%" style="background:var(--signal-caution)"></div></div>
+      <div class="priority-score">71</div>
+    </div>
+    <div class="priority-row" data-crit="60" data-urgency="58" data-impact="54">
+      <div class="label"><b>Feeder inspection overdue</b><span>TDMS · Mysuru–Bengaluru</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="58%" style="background:var(--signal-caution)"></div></div>
+      <div class="priority-score">58</div>
+    </div>
+    <div class="priority-row" data-crit="44" data-urgency="42" data-impact="38">
+      <div class="label"><b>Cable fault, block hut 9</b><span>SMMS · Hubballi–Belagavi</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="42%" style="background:var(--signal-clear)"></div></div>
+      <div class="priority-score">42</div>
+    </div>
+    <div class="priority-row" data-crit="26" data-urgency="22" data-impact="22">
+      <div class="label"><b>Routine fastening check</b><span>TMS · Hubballi–Belagavi</span></div>
+      <div class="priority-bar-track"><div class="priority-bar-fill" data-fill="24%" style="background:var(--signal-clear)"></div></div>
+      <div class="priority-score">24</div>
+    </div>
+  </div>
+
+  <div class="panel reveal" style="padding:26px; margin-bottom:60px;">
+    <h3 style="margin:0 0 8px; font-size:16px">This queue fills the block planner</h3>
+    <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">Top-scoring jobs get the emptiest windows first — see it as a real calendar.</p>
+    <a href="schedule.html" class="btn btn-primary">Open the block planner</a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>RailRakshak — prototype for SIH 2026 · PS 26027 · Ministry of Railways</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Control Room</a>
+      <a href="schedule.html">Block Planner</a>
+      <a href="integration.html">Data Sources</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

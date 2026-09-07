@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailRakshak — Unified Block Planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker__track">
+    <span>BDMS INTEGRATION LIVE</span>
+    <span>TMS · SMMS · TDMS · COA UNIFIED FEED</span>
+    <span>SIH 2026 · PS 26027 · MINISTRY OF RAILWAYS</span>
+    <span>ASSET AVAILABILITY UP 14.2% IN SIMULATION</span>
+    <span>BDMS INTEGRATION LIVE</span>
+    <span>TMS · SMMS · TDMS · COA UNIFIED FEED</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <svg class="brand__mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="8" fill="#C1560B"/>
+        <path d="M8 27L18 13L24 21L32 11" stroke="#EAF1F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="11" r="3" fill="#2E8B57"/>
+      </svg>
+      <span class="brand__text"><b>RailRakshak</b><small>UNIFIED BLOCK PLANNING</small></span>
+    </a>
+    <button class="navtoggle" aria-label="menu">☰</button>
+    <ul class="navlinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Control Room</a></li>
+      <li><a href="schedule.html">Block Planner</a></li>
+      <li><a href="integration.html">Data Sources</a></li>
+      <li><a href="analytics.html">AI Priority Engine</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="reveal">
+      <div class="eyebrow-tag"><span class="dot"></span> PS 26027 · Ministry of Railways</div>
+      <h1 class="display">One AI. One block plan. Every department.</h1>
+      <p class="lede"><b>RailRakshak turns three departments' separate maintenance requests into one AI-scheduled, conflict-free block plan.</b> It reads TMS, SMMS and TDMS, checks the COA timetable, and outputs a ready-to-approve calendar.</p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">Open the control room</a>
+        <a href="schedule.html" class="btn btn-ghost">View a block plan</a>
+      </div>
+    </div>
+
+    <div class="board reveal" style="animation-delay:.15s">
+      <div class="board__head">
+        <span>CORRIDOR</span><span>WINDOW</span><span>STATUS</span>
+      </div>
+      <div class="board__row">
+        <div class="flap" data-cycle='["MUMBAI CST–PUNE","MUMBAI CST–PUNE","MYSURU–BENGALURU"]'>MUMBAI CST–PUNE</div>
+        <div class="flap" data-cycle='["02:10–04:40","02:10–04:40","03:00–05:15"]'>02:10–04:40</div>
+        <div class="flap" data-cycle='["CLEARED","CLEARED","CLEARED"]'><span class="status-chip clear">CLEARED</span></div>
+      </div>
+      <div class="board__row">
+        <div class="flap" data-cycle='["VADODARA–SURAT","VADODARA–SURAT"]'>VADODARA–SURAT</div>
+        <div class="flap" data-cycle='["01:30–03:00","01:30–03:00"]'>01:30–03:00</div>
+        <div class="flap" data-cycle='["PENDING","IN REVIEW"]'><span class="status-chip caution">IN REVIEW</span></div>
+      </div>
+      <div class="board__row">
+        <div class="flap" data-cycle='["MADGAON YARD","MADGAON YARD"]'>MADGAON YARD</div>
+        <div class="flap" data-cycle='["04:00–06:20","04:00–06:20"]'>04:00–06:20</div>
+        <div class="flap" data-cycle='["CONFLICT","CONFLICT","RESOLVING"]'><span class="status-chip danger">CONFLICT</span></div>
+      </div>
+      <div class="board__row">
+        <div class="flap" data-cycle='["HUBBALLI–BELAGAVI","HUBBALLI–BELAGAVI"]'>HUBBALLI–BELAGAVI</div>
+        <div class="flap" data-cycle='["23:45–02:00","23:45–02:00"]'>23:45–02:00</div>
+        <div class="flap" data-cycle='["CLEARED","CLEARED"]'><span class="status-chip clear">CLEARED</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <h2>Live corridor network</h2>
+        <p>Tap a station to see its status. Lines pulse while a block window is active.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--signal-clear)"></i>Cleared</span>
+        <span><i style="background:var(--signal-caution)"></i>In review</span>
+        <span><i style="background:var(--signal-danger)"></i>Conflict</span>
+      </div>
+    </div>
+
+    <div class="panel map-panel map-panel--dark">
+      <div class="map-hud">
+        <span><i class="hud-dot"></i>LIVE FEED</span>
+        <span>5 CORRIDORS MONITORED</span>
+        <span>4 STATES</span>
+        <span class="hud-alert">1 CONFLICT</span>
+      </div>
+
+      <div class="map-svg-wrap">
+      <svg viewBox="0 0 380 400" width="100%" xmlns:xlink="http://www.w3.org/1999/xlink" style="max-width:520px; display:block; margin:0 auto;">
+        <rect class="map-zone" x="30" y="16" width="220" height="88" rx="14"/>
+        <text class="map-zone-label" x="42" y="34">Gujarat</text>
+
+        <rect class="map-zone" x="18" y="122" width="290" height="110" rx="14"/>
+        <text class="map-zone-label" x="30" y="140">Maharashtra</text>
+
+        <rect class="map-zone" x="40" y="250" width="110" height="66" rx="14"/>
+        <text class="map-zone-label" x="52" y="268">Goa</text>
+
+        <rect class="map-zone" x="168" y="240" width="180" height="146" rx="14"/>
+        <text class="map-zone-label" x="180" y="258">Karnataka</text>
+
+        <path id="path-mp" class="map-line clear" d="M66,182 Q124,177 182,208"/>
+        <path id="path-vs" class="map-line caution" d="M98,60 Q147,52 196,80"/>
+        <path id="path-hb" class="map-line clear" d="M222,308 Q246,283 270,288"/>
+        <path id="path-mb" class="map-line clear" d="M248,366 Q280,339 312,342"/>
+
+        <circle class="map-train clear" r="3.4"><animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto"><mpath href="#path-mp" xlink:href="#path-mp"/></animateMotion></circle>
+        <circle class="map-train caution" r="3.4"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#path-vs" xlink:href="#path-vs"/></animateMotion></circle>
+        <circle class="map-train clear" r="3.4"><animateMotion dur="2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#path-hb" xlink:href="#path-hb"/></animateMotion></circle>
+        <circle class="map-train clear" r="3.4"><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto"><mpath href="#path-mb" xlink:href="#path-mb"/></animateMotion></circle>
+
+        <g class="map-node clear" data-name="Mumbai CST–Pune" data-status="Cleared" data-dept="Engineering" data-window="02:10–04:40">
+          <circle class="halo" cx="66" cy="182" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="66" cy="182" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="66" cy="182" r="5"/>
+          <text class="map-station-label" x="74" y="178">Mumbai CST</text>
+        </g>
+        <g class="map-node clear" data-name="Mumbai CST–Pune" data-status="Cleared" data-dept="Engineering" data-window="02:10–04:40">
+          <circle class="halo" cx="182" cy="208" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="182" cy="208" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="182" cy="208"  r="5"/>
+          <text class="map-station-label" x="190" y="204">Pune</text>
+        </g>
+
+        <g class="map-node caution" data-name="Vadodara–Surat" data-status="In review" data-dept="Signal &amp; Telecom" data-window="01:30–03:00">
+          <circle class="halo" cx="98" cy="60" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="98" cy="60" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="98" cy="60" r="5"/>
+          <text class="map-station-label" x="60" y="48">Vadodara</text>
+        </g>
+        <g class="map-node caution" data-name="Vadodara–Surat" data-status="In review" data-dept="Signal &amp; Telecom" data-window="01:30–03:00">
+          <circle class="halo" cx="196" cy="80" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="196" cy="80" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="196" cy="80" r="5"/>
+          <text class="map-station-label" x="204" y="76">Surat</text>
+        </g>
+
+        <g class="map-node danger" data-name="Madgaon Yard" data-status="Conflict" data-dept="Traction (TDMS) &amp; Engineering" data-window="04:00–06:20">
+          <circle class="halo" cx="90" cy="290" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="90" cy="290" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="90" cy="290" r="5"/>
+          <text class="map-station-label" x="98" y="286">Madgaon Yard</text>
+        </g>
+
+        <g class="map-node clear" data-name="Hubballi–Belagavi" data-status="Cleared" data-dept="Signal &amp; Telecom" data-window="23:45–02:00">
+          <circle class="halo" cx="222" cy="308" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="222" cy="308" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="222" cy="308" r="5"/>
+          <text class="map-station-label" x="184" y="326">Hubballi</text>
+        </g>
+        <g class="map-node clear" data-name="Hubballi–Belagavi" data-status="Cleared" data-dept="Signal &amp; Telecom" data-window="23:45–02:00">
+          <circle class="halo" cx="270" cy="288" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="270" cy="288" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="270" cy="288" r="5"/>
+          <text class="map-station-label" x="278" y="284">Belagavi</text>
+        </g>
+
+        <g class="map-node clear" data-name="Mysuru–Bengaluru" data-status="Cleared" data-dept="Traction (TDMS)" data-window="03:00–05:15">
+          <circle class="halo" cx="248" cy="366" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="248" cy="366" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="248" cy="366" r="5"/>
+          <text class="map-station-label" x="198" y="384">Mysuru</text>
+        </g>
+        <g class="map-node clear" data-name="Mysuru–Bengaluru" data-status="Cleared" data-dept="Traction (TDMS)" data-window="03:00–05:15">
+          <circle class="halo" cx="312" cy="342" r="5" fill="none" stroke-width="2"/>
+          <circle class="halo2" cx="312" cy="342" r="5" fill="none" stroke-width="2"/>
+          <circle class="core" cx="312" cy="342" r="5"/>
+          <text class="map-station-label" x="320" y="338">Bengaluru</text>
+        </g>
+      </svg>
+      </div>
+
+      <div class="panel map-detail" id="map-detail" style="margin-top:14px; border:1px dashed rgba(255,255,255,.18); background:rgba(255,255,255,.03); color:#B7C4CF;">
+        Tap a station above to see its live block status.
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="stats">
+      <div class="stat"><b data-count="87.4" data-suffix="%">0%</b><span>Asset availability, simulated corridor</span></div>
+      <div class="stat"><b data-count="3">0</b><span>Departments planning on one calendar</span></div>
+      <div class="stat"><b data-count="41" data-suffix="%">0%</b><span>Fewer overlapping block requests</span></div>
+      <div class="stat"><b data-count="2">0</b><span>Planning horizons — weekly &amp; monthly</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <h2>The problem, today</h2>
+        <p>Three departments, three systems, zero shared view — blocks clash after they're approved.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#C1560B" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <h3>3 systems, 1 corridor</h3>
+        <p>TMS, SMMS, TDMS — same track, no cross-check.</p>
+      </div>
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#C1560B" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3>First-come scheduling</h3>
+        <p>Whoever files first gets the slot — not the most urgent job.</p>
+      </div>
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#C1560B" stroke-width="1.6"><path d="M4 19V5m0 14h16M8 15l4-4 3 3 5-6"/></svg>
+        <h3>Timetable checked too late</h3>
+        <p>Conflicts with COA surface right before execution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <h2>What RailRakshak does</h2>
+        <p>Raw defect data in → one approved block calendar out.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>1 · Pull</h3><p>Defects &amp; overdue jobs from TMS, SMMS, TDMS + the COA timetable.</p></div>
+      <div class="card"><h3>2 · Score</h3><p>AI ranks each job by criticality, urgency, impact.</p></div>
+      <div class="card"><h3>3 · Slot</h3><p>Fits jobs into the lowest-impact corridor windows, batched across departments.</p></div>
+      <div class="card"><h3>4 · Publish</h3><p>Weekly + monthly plans, sent back to BDMS for approval.</p></div>
+    </div>
+    <div style="margin-top:28px; display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="integration.html" class="btn btn-primary">See the data flow</a>
+      <a href="analytics.html" class="btn btn-ghost">See the priority engine</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>RailRakshak — prototype for SIH 2026 · PS 26027 · Ministry of Railways</span>
+    <div class="foot-links">
+      <a href="dashboard.html">Control Room</a>
+      <a href="schedule.html">Block Planner</a>
+      <a href="integration.html">Data Sources</a>
+      <a href="analytics.html">AI Priority Engine</a>
+    </div>
+  </div>
+</footer>
+
+<div id="sahayak-widget">
+  <button id="sahayak-toggle" aria-label="Open SAHAYAK assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="sahayak-ping"></span>
+  </button>
+
+  <div id="sahayak-panel">
+    <div class="sahayak-head">
+      <div class="sahayak-head__id">
+        <span class="sahayak-avatar">S</span>
+        <div>
+          <b>SAHAYAK</b>
+          <small><i class="sahayak-online-dot"></i>AI Block Planning Assistant</small>
+        </div>
+      </div>
+      <button id="sahayak-close" aria-label="Close">✕</button>
+    </div>
+    <div class="sahayak-messages" id="sahayak-messages"></div>
+    <div class="sahayak-quick" id="sahayak-quick">
+      <button data-q="Where is maintenance happening now?">Where is maintenance happening?</button>
+      <button data-q="What's currently in conflict?">What's in conflict?</button>
+      <button data-q="Which department has the most pending jobs?">Busiest department?</button>
+      <button data-q="What's the top priority job right now?">Top priority job?</button>
+      <button data-q="How many blocks are scheduled today?">Blocks today?</button>
+    </div>
+    <form id="sahayak-form">
+      <input type="text" id="sahayak-input" placeholder="Ask SAHAYAK…" autocomplete="off">
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

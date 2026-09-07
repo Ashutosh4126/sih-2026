@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block Planner — RailRakshak</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker__track">
+    <span>BLOCK PLANNER · WEEKLY &amp; MONTHLY HORIZONS</span>
+    <span>PLAN GENERATED FROM TMS + SMMS + TDMS + COA FEED</span>
+    <span>BLOCK PLANNER · WEEKLY &amp; MONTHLY HORIZONS</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <svg class="brand__mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="8" fill="#C1560B"/>
+        <path d="M8 27L18 13L24 21L32 11" stroke="#EAF1F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="11" r="3" fill="#2E8B57"/>
+      </svg>
+      <span class="brand__text"><b>RailRakshak</b><small>UNIFIED BLOCK PLANNING</small></span>
+    </a>
+    <button class="navtoggle" aria-label="menu">☰</button>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Control Room</a></li>
+      <li><a href="schedule.html" class="active">Block Planner</a></li>
+      <li><a href="integration.html">Data Sources</a></li>
+      <li><a href="analytics.html">AI Priority Engine</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap section" style="padding-top:40px">
+  <div class="section-head">
+    <div>
+      <h2>Block planner</h2>
+      <p>The AI's output — a conflict-free calendar, week and month.</p>
+    </div>
+    <div class="toggle-group">
+      <button data-mode="weekly" class="active">WEEKLY</button>
+      <button data-mode="monthly">MONTHLY</button>
+    </div>
+  </div>
+
+  <div class="legend" style="margin-bottom:22px">
+    <span><i style="background:var(--signal-clear)"></i>Confirmed block</span>
+    <span><i style="background:var(--signal-caution)"></i>Tentative — awaiting approval</span>
+    <span><i style="background:var(--signal-danger)"></i>Conflict flagged</span>
+  </div>
+
+  <div class="panel slider-panel">
+    <p class="slider-panel__title">Priority filter</p>
+    <div class="slider-block">
+      <div class="slider-head"><b>Show blocks scoring above</b><span class="slider-val" id="priority-val">0</span></div>
+      <input type="range" id="priority-slider" min="0" max="100" value="0" step="5">
+    </div>
+  </div>
+
+  <!-- WEEKLY -->
+  <div class="schedule-grid" id="weekly-grid">
+    <div class="head"></div>
+    <div class="head">MON</div><div class="head">TUE</div><div class="head">WED</div>
+    <div class="head">THU</div><div class="head">FRI</div><div class="head">SAT</div><div class="head">SUN</div>
+
+    <div class="corridor">Mumbai CST–Pune</div>
+    <div><span class="block-chip clear">02:10 ENG</span></div>
+    <div></div>
+    <div><span class="block-chip clear">02:10 ENG</span></div>
+    <div></div>
+    <div><span class="block-chip caution">03:00 S&amp;T</span></div>
+    <div></div>
+    <div></div>
+
+    <div class="corridor">Vadodara–Surat</div>
+    <div></div>
+    <div><span class="block-chip caution">01:30 S&amp;T</span></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div><span class="block-chip clear">02:00 ENG</span></div>
+    <div></div>
+
+    <div class="corridor">Madgaon Yard</div>
+    <div><span class="block-chip danger">04:00 TDMS</span><span class="block-chip danger">04:30 ENG</span></div>
+    <div></div>
+    <div></div>
+    <div><span class="block-chip clear">04:00 TDMS</span></div>
+    <div></div>
+    <div></div>
+    <div><span class="block-chip caution">05:00 S&amp;T</span></div>
+
+    <div class="corridor">Hubballi–Belagavi</div>
+    <div></div>
+    <div></div>
+    <div><span class="block-chip clear">23:45 S&amp;T</span></div>
+    <div></div>
+    <div><span class="block-chip clear">00:10 ENG</span></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- MONTHLY -->
+  <div class="schedule-grid monthly" id="monthly-grid" style="display:none">
+    <div class="head"></div>
+    <div class="head">WEEK 1</div><div class="head">WEEK 2</div><div class="head">WEEK 3</div><div class="head">WEEK 4</div>
+
+    <div class="corridor">Mumbai CST–Pune</div>
+    <div><span class="block-chip clear">3 ENG jobs</span></div>
+    <div><span class="block-chip caution">1 S&amp;T job</span></div>
+    <div><span class="block-chip clear">2 ENG jobs</span></div>
+    <div></div>
+
+    <div class="corridor">Vadodara–Surat</div>
+    <div><span class="block-chip caution">2 S&amp;T jobs</span></div>
+    <div></div>
+    <div><span class="block-chip clear">1 ENG job</span></div>
+    <div><span class="block-chip clear">1 TDMS job</span></div>
+
+    <div class="corridor">Madgaon Yard</div>
+    <div><span class="block-chip danger">Conflict — 2 jobs</span></div>
+    <div><span class="block-chip clear">1 TDMS job</span></div>
+    <div></div>
+    <div><span class="block-chip caution">1 S&amp;T job</span></div>
+
+    <div class="corridor">Hubballi–Belagavi</div>
+    <div><span class="block-chip clear">1 S&amp;T job</span></div>
+    <div><span class="block-chip clear">2 ENG jobs</span></div>
+    <div></div>
+    <div><span class="block-chip clear">1 TDMS job</span></div>
+  </div>
+
+  <div class="panel reveal" style="padding:26px; margin-top:40px; margin-bottom:60px;">
+    <h3 style="margin:0 0 8px; font-size:16px">How a block lands here</h3>
+    <p style="margin:0; color:var(--ink-soft); font-size:14px; max-width:70ch;">
+      AI scores every job, then slots it into the emptiest window — batching departments into one possession where it can.
+    </p>
+    <div style="margin-top:18px; display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="analytics.html" class="btn btn-primary">See how jobs are scored</a>
+      <a href="dashboard.html" class="btn btn-ghost">Back to control room</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>RailRakshak — prototype for SIH 2026 · PS 26027 · Ministry of Railways</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Control Room</a>
+      <a href="integration.html">Data Sources</a>
+      <a href="analytics.html">AI Priority Engine</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
