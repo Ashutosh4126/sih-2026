@@ -9,7 +9,7 @@ from tabpfn import TabPFNClassifier
 # 1. LOAD DATASET
 # ============================================================
 
-df = pd.read_csv("Railway_Maintenance_Dataset.csv")
+df = pd.read_csv("maintenance_dataset.csv")
 
 print("Dataset loaded successfully!")
 print("Dataset shape:", df.shape)
@@ -27,7 +27,7 @@ print(df.columns.tolist())
 # 3. SELECT AI FEATURES
 # ============================================================
 
-# Task ID is NOT included here because it is only an identifier.
+# Task ID is NOT included because it is only an identifier.
 
 features = [
     "dept_name",
@@ -62,7 +62,6 @@ categorical_columns = [
 ]
 
 for column in categorical_columns:
-
     X[column] = X[column].astype("category").cat.codes
 
 
@@ -143,8 +142,8 @@ print("========================================")
 print("ENTER MAINTENANCE DETAILS")
 print("========================================")
 
-
 # Task ID is collected but NOT used as AI feature
+
 task_id = input("Enter Task ID: ")
 
 dept_name = input(
@@ -255,6 +254,7 @@ for column in categorical_columns:
 
 
 # Keep same feature order
+
 new_task = new_task[features]
 
 
