@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Control Room — RailRakshak</title>
+<title>Operations Dashboard — RailRakshak</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,16 +11,14 @@
 
 <div class="ticker">
   <div class="ticker__track">
-    <span>CONTROL ROOM · LIVE CORRIDOR STATUS</span>
-    <span>4 CORRIDORS UNDER ACTIVE BLOCK REQUEST</span>
-    <span>1 CONFLICT AWAITING RESOLUTION</span>
-    <span>CONTROL ROOM · LIVE CORRIDOR STATUS</span>
-    <span>4 CORRIDORS UNDER ACTIVE BLOCK REQUEST</span>
+    <span>OPERATIONS DASHBOARD · LIVE MAINTENANCE &amp; BLOCK OVERVIEW</span>
+    <span>24 HIGH-PRIORITY JOBS · 18 BLOCKS AVAILABLE TODAY</span>
+    <span>OPERATIONS DASHBOARD · LIVE MAINTENANCE &amp; BLOCK OVERVIEW</span>
   </div>
 </div>
 
-<header class="site">
-  <div class="wrap nav">
+<header class="appbar">
+  <div class="wrap">
     <a href="index.html" class="brand">
       <svg class="brand__mark" viewBox="0 0 40 40" fill="none">
         <rect width="40" height="40" rx="8" fill="#C1560B"/>
@@ -29,122 +27,176 @@
       </svg>
       <span class="brand__text"><b>RailRakshak</b><small>UNIFIED BLOCK PLANNING</small></span>
     </a>
-    <button class="navtoggle" aria-label="menu">☰</button>
-    <ul class="navlinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="dashboard.html" class="active">Control Room</a></li>
-      <li><a href="schedule.html">Block Planner</a></li>
-      <li><a href="integration.html">Data Sources</a></li>
-      <li><a href="analytics.html">AI Priority Engine</a></li>
-    </ul>
+    <div class="appbar-right">
+      <button class="appbar-bell" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="badge"></span>
+      </button>
+      <div class="appbar-admin">
+        <span class="avatar">CO</span>
+        <span>
+          <b>Control Office</b>
+          <small>ADMIN</small>
+        </span>
+      </div>
+    </div>
   </div>
 </header>
 
-<main class="wrap section" style="padding-top:40px">
-  <div class="section-head">
-    <div>
-      <h2>Control room</h2>
-      <p>Every department's block requests, in one live view.</p>
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <nav>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="#">Maintenance</a>
+      <a href="analytics.html">AI Priority</a>
+      <a href="#">Block Availability</a>
+      <a href="#">Train Schedule</a>
+      <a href="schedule.html">Optimized Plan</a>
+      <a href="#">Analytics</a>
+      <a href="#">Chatbot</a>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <div class="page-head">
+      <h1>Railway Operations Dashboard</h1>
+      <p>Maintenance planning and block optimization overview</p>
     </div>
-    <a href="schedule.html" class="btn btn-primary">Go to block planner</a>
-  </div>
 
-  <div class="stats" style="margin-bottom:40px">
-    <div class="stat"><b data-count="87.4" data-suffix="%">0%</b><span>Network-wide asset availability</span></div>
-    <div class="stat"><b data-count="12">0</b><span>Blocks approved this week</span></div>
-    <div class="stat"><b data-count="1">0</b><span>Unresolved conflicts</span></div>
-    <div class="stat"><b data-count="26">0</b><span>Overdue jobs in queue</span></div>
-  </div>
-
-  <div class="panel slider-panel">
-    <p class="slider-panel__title">Availability target</p>
-    <div class="slider-block">
-      <div class="slider-head"><b>Minimum acceptable availability</b><span class="slider-val" id="target-val">75%</span></div>
-      <input type="range" id="target-slider" min="50" max="100" value="75" step="1">
-    </div>
-  </div>
-
-  <div class="grid-3" style="margin-bottom:44px">
-    <div class="panel dept-card" style="padding:20px 22px" data-availability="82">
-      <h3 style="margin:0 0 4px; font-size:15px">Engineering (TMS)</h3>
-      <span class="mono" style="color:var(--ink-soft); font-size:12.5px">Track &amp; formation defects</span>
-      <div class="gauge"><div class="gauge__fill clear" data-fill="82%"></div></div>
-      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12.5px; color:var(--ink-soft)">
-        <span class="dept-status">Availability</span><span class="mono">82%</span>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Maintenance</span>
+        <b data-count="128">0</b>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">High Priority</span>
+        <b class="accent" data-count="24">0</b>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Available Blocks</span>
+        <b data-count="18">0</b>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Scheduled Tasks</span>
+        <b data-count="86">0</b>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Conflicts Avoided</span>
+        <b data-count="17">0</b>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Block Utilization</span>
+        <b data-count="82" data-suffix="%">0%</b>
       </div>
     </div>
-    <div class="panel dept-card" style="padding:20px 22px" data-availability="68">
-      <h3 style="margin:0 0 4px; font-size:15px">Signal &amp; Telecom (SMMS)</h3>
-      <span class="mono" style="color:var(--ink-soft); font-size:12.5px">Interlocking &amp; comms faults</span>
-      <div class="gauge"><div class="gauge__fill caution" data-fill="68%"></div></div>
-      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12.5px; color:var(--ink-soft)">
-        <span class="dept-status">Availability</span><span class="mono">68%</span>
+
+    <div class="dash-section">
+      <div class="section-head">
+        <div>
+          <h2>Maintenance Priority</h2>
+          <p>AI-scored jobs awaiting a maintenance block.</p>
+        </div>
+      </div>
+      <div class="panel" style="overflow-x:auto">
+        <table class="ledger">
+          <thead>
+            <tr><th>Task</th><th>Department</th><th>Section</th><th>Priority</th><th>Risk</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Track Inspection</td>
+              <td>Engineering</td>
+              <td class="mono">Pune–Lonavala</td>
+              <td><span class="priority-pill high">HIGH</span></td>
+              <td><span class="risk-val high">91</span></td>
+            </tr>
+            <tr>
+              <td>OHE Maintenance</td>
+              <td>Traction</td>
+              <td class="mono">Section B</td>
+              <td><span class="priority-pill medium">MEDIUM</span></td>
+              <td><span class="risk-val medium">64</span></td>
+            </tr>
+            <tr>
+              <td>Signal Check</td>
+              <td>S&amp;T</td>
+              <td class="mono">Section A</td>
+              <td><span class="priority-pill high">HIGH</span></td>
+              <td><span class="risk-val high">87</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <div class="panel dept-card" style="padding:20px 22px" data-availability="91">
-      <h3 style="margin:0 0 4px; font-size:15px">Traction Distribution (TDMS)</h3>
-      <span class="mono" style="color:var(--ink-soft); font-size:12.5px">OHE &amp; power feed defects</span>
-      <div class="gauge"><div class="gauge__fill clear" data-fill="91%"></div></div>
-      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12.5px; color:var(--ink-soft)">
-        <span class="dept-status">Availability</span><span class="mono">91%</span>
+
+    <div class="dash-section">
+      <div class="section-head">
+        <div>
+          <h2>Today's Block Availability</h2>
+          <p>06:00 – 18:00, all sections.</p>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--signal-clear)"></i>Available</span>
+          <span><i style="background:var(--signal-danger)"></i>Occupied</span>
+          <span><i style="background:var(--line-strong)"></i>Unscheduled</span>
+        </div>
+      </div>
+      <div class="panel timeline-wrap">
+        <div class="timeline-track">
+          <div class="timeline-seg available" style="width:16.67%" title="06:00 – 08:00 · Available"><span class="seg-label">06:00–08:00</span></div>
+          <div class="timeline-seg neutral" style="width:12.5%"></div>
+          <div class="timeline-seg occupied" style="width:12.5%" title="09:30 – 11:00 · Occupied"><span class="seg-label">09:30–11:00</span></div>
+          <div class="timeline-seg neutral" style="width:16.67%"></div>
+          <div class="timeline-seg available" style="width:20.83%" title="13:00 – 15:30 · Available"><span class="seg-label">13:00–15:30</span></div>
+          <div class="timeline-seg neutral" style="width:12.5%"></div>
+          <div class="timeline-seg occupied" style="width:8.33%" title="17:00 – 18:00 · Occupied"><span class="seg-label">17:00–18:00</span></div>
+        </div>
+        <div class="timeline-axis">
+          <span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="section-head">
-    <div>
-      <h2 style="font-size:20px">Today's block ledger</h2>
-      <p>All three departments, one merged list.</p>
+    <div class="dash-section">
+      <div class="section-head">
+        <div>
+          <h2>Recent Optimized Plan</h2>
+          <p>Latest tasks assigned to a feasible block.</p>
+        </div>
+      </div>
+      <div class="panel" style="overflow-x:auto">
+        <table class="ledger">
+          <thead>
+            <tr><th>Task</th><th>Block</th><th>Time</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Track Inspection</td>
+              <td class="mono">B-102</td>
+              <td class="mono">06:00–08:00</td>
+              <td><span class="status-chip clear">SCHEDULED</span></td>
+            </tr>
+            <tr>
+              <td>Signal Check</td>
+              <td class="mono">B-104</td>
+              <td class="mono">13:00–14:00</td>
+              <td><span class="status-chip clear">SCHEDULED</span></td>
+            </tr>
+            <tr>
+              <td>OHE Maintenance</td>
+              <td class="mono">B-105</td>
+              <td class="mono">14:00–15:30</td>
+              <td><span class="status-chip clear">SCHEDULED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="legend">
-      <span><i style="background:var(--signal-clear)"></i>Cleared</span>
-      <span><i style="background:var(--signal-caution)"></i>In review</span>
-      <span><i style="background:var(--signal-danger)"></i>Conflict</span>
-    </div>
-  </div>
-
-  <div class="panel" style="overflow-x:auto; margin-bottom:56px">
-    <table class="ledger">
-      <thead>
-        <tr>
-          <th>Corridor</th><th>Department</th><th>Requested window</th><th>Reason</th><th>Criticality</th><th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Mumbai CST – Pune</td><td>Engineering</td><td class="mono">02:10 – 04:40</td><td>Rail fracture, Km 412</td><td class="mono">High</td>
-          <td><span class="status-chip clear">CLEARED</span></td>
-        </tr>
-        <tr>
-          <td>Vadodara – Surat</td><td>Signal &amp; Telecom</td><td class="mono">01:30 – 03:00</td><td>Point machine overdue</td><td class="mono">Medium</td>
-          <td><span class="status-chip caution">IN REVIEW</span></td>
-        </tr>
-        <tr>
-          <td>Madgaon Yard</td><td>Traction (TDMS)</td><td class="mono">04:00 – 06:20</td><td>OHE insulator replacement</td><td class="mono">High</td>
-          <td><span class="status-chip danger">CONFLICT</span></td>
-        </tr>
-        <tr>
-          <td>Madgaon Yard</td><td>Engineering</td><td class="mono">04:30 – 06:00</td><td>Ballast renewal, Km 780</td><td class="mono">Medium</td>
-          <td><span class="status-chip danger">CONFLICT</span></td>
-        </tr>
-        <tr>
-          <td>Hubballi – Belagavi</td><td>Signal &amp; Telecom</td><td class="mono">23:45 – 02:00</td><td>Cable fault, block hut 9</td><td class="mono">Low</td>
-          <td><span class="status-chip clear">CLEARED</span></td>
-        </tr>
-        <tr>
-          <td>Mysuru – Bengaluru</td><td>Traction (TDMS)</td><td class="mono">03:00 – 05:15</td><td>Feeder overdue inspection</td><td class="mono">Medium</td>
-          <td><span class="status-chip clear">CLEARED</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="panel" style="padding:24px 26px; border-left:3px solid var(--signal-danger); margin-bottom:60px;">
-    <h3 style="margin:0 0 6px; font-size:15px; color:var(--signal-danger)">Conflict at Madgaon Yard</h3>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:14px">Engineering &amp; Traction overlap on the same line. AI fix: shift the Traction job 25 min earlier — both run in one 04:00–06:20 block.</p>
-    <a href="schedule.html" class="btn btn-primary">Review suggested resolution</a>
-  </div>
-</main>
+  </main>
+</div>
 
 <footer class="site">
   <div class="wrap">
